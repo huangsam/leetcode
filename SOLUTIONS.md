@@ -177,6 +177,7 @@ Here are all of the problems that I have solved on the LeetCode platform:
 | [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) | 724 | Easy | Array, Prefix Sum |
 | [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/) | 735 | Medium | Array, Stack, Simulation |
 | [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | 739 | Medium | Array, Stack, Monotonic Stack |
+| [Network Delay Time](https://leetcode.com/problems/network-delay-time/) | 743 | Medium | Depth-First Search, Breadth-First Search, Graph Theory, Heap (Priority Queue), Shortest Path, Dijkstra's Algorithm |
 | [Jewels and Stones](https://leetcode.com/problems/jewels-and-stones/) | 771 | Easy | Hash Table, String |
 | [Number of Recent Calls](https://leetcode.com/problems/number-of-recent-calls/) | 933 | Easy | Design, Queue, Data Stream |
 | [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | 994 | Medium | Array, Breadth-First Search, Matrix |

@@ -1893,6 +1893,20 @@
     ]
   },
   {
+    "id": 743,
+    "title": "Network Delay Time",
+    "slug": "network-delay-time",
+    "difficulty": "Medium",
+    "topics": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Graph Theory",
+      "Heap (Priority Queue)",
+      "Shortest Path",
+      "Dijkstra's Algorithm"
+    ]
+  },
+  {
     "id": 771,
     "title": "Jewels and Stones",
     "slug": "jewels-and-stones",
