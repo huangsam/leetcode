@@ -14,7 +14,7 @@ class Solution:
         a global accumulator.
 
         Complexity:
-        - Time: O(e log v)
+        - Time: O(e log v) where e = n^2 and v = n
         - Space: O(v + e)
         """
         n = len(points)
