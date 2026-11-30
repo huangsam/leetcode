@@ -9,11 +9,9 @@ class MedianFinder:
     the median in real-time.
 
     Approach:
-    - Divide incoming numbers between a max-heap (small half) and a min-heap (large half)
+    - Divide incoming numbers between max-heap (small half) and min-heap (large half)
     - Invariant 1: every value in small <= every value in large
     - Invariant 2: small heap size is equal to or exactly one greater than large heap size
-    - On addNum: push to small heap, move largest to large heap, then balance sizes
-    - On findMedian: return top of small heap if odd, or average of tops if even
 
     Complexity:
     - Time: O(log n) for addNum, O(1) for findMedian
