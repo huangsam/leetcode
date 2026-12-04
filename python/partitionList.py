@@ -8,7 +8,6 @@ class Solution:
         """
         Partition a linked list around a value x.
 
-
         Partition nodes < x and >= x, preserving the order of the nodes.
 
         One approach to achieving the constraints above is to:
