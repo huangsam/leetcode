@@ -6,27 +6,28 @@ class Solution:
         """
         Calculate the square root of x rounded down to nearest integer.
 
-        Use binary search: set lo=0, hi=x. While lo < hi, mid = (lo+hi)/2.
-
-        If mid*mid > x, hi = mid. Else lo = mid+1 (for integer).
-
-        Return lo-1.
+        Use target-style while loop to check. Include x in the target, since
+        that covers edge cases x=0 and x=1.
 
         Complexity:
         - Time: O(log(x))
         - Space: O(1)
         """
-        lo = 0
-        hi = x
+        lo, hi = 0, x
         while lo <= hi:
             mid = lo + (hi - lo) // 2
             mid_sq = mid * mid
 
             if mid_sq == x:
                 return mid
-            elif mid_sq < x:
+
+            # Case 1: mid_sq is too small so we need to hunt up
+            if mid_sq < x:
                 lo = mid + 1
+
+            # Case 2: mid_sq is too big so we need to hunt down
             else:
                 hi = mid - 1
 
+        # Return the floor root, since lo*lo > x at this point
         return hi

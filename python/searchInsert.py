@@ -6,7 +6,7 @@ class Solution:
         """
         Find the index where a target would be inserted in a sorted array.
 
-        Use boundary-style while loop to check everything. Include len(nums) in
+        Use boundary-style while loop to check. Include len(nums) in
         the search space, since it's a valid answer in this case.
 
         Complexity:
