@@ -15,7 +15,7 @@ class Solution:
         """
         lo, hi = 0, len(nums)
         while lo < hi:
-            mid = (lo + hi) // 2
+            mid = lo + (hi - lo) // 2
 
             # Case 1: mid cannot be the one that we insert into
             if nums[mid] < target:
