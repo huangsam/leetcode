@@ -24,4 +24,6 @@ class Solution:
             # Case 2: mid >= target, so mid could be the insertion point
             else:
                 hi = mid
+
+        # Handles the case where insert happens after len(nums)-1
         return lo
