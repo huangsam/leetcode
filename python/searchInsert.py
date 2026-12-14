@@ -6,28 +6,22 @@ class Solution:
         """
         Find the index where a target would be inserted in a sorted array.
 
-        Similar to regular binary search. But the main difference
-        in this case is that we are looking for an insert position
-        between two numbers (for middle case) or an insert position
-        on either side. For the left side, checking for midpoint set
-        to zero is sufficient. For the right side, returning the lo
-        pointer is sufficient since it should be only one number
-        higher than the highest number possible.
+        Use boundary-style while loop to check everything. Include len(nums) in
+        the search space, since it's a valid answer in this case.
 
         Complexity:
         - Time: O(log(n))
         - Space: O(1)
         """
-        lo = 0
-        hi = len(nums) - 1
-        while lo <= hi:
-            mid = lo + (hi - lo) // 2
-            if nums[mid] >= target:
-                # Note that the list values are distinct
-                if mid == 0 or nums[mid - 1] < target:
-                    return mid
-            if nums[mid] > target:
-                hi = mid - 1
-            else:
+        lo, hi = 0, len(nums)
+        while lo < hi:
+            mid = (lo + hi) // 2
+
+            # Case 1: mid cannot be the one that we insert into
+            if nums[mid] < target:
                 lo = mid + 1
+
+            # Case 2: mid >= target, so mid could be the insertion point
+            else:
+                hi = mid
         return lo
