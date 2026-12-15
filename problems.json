@@ -1060,6 +1060,17 @@
     ]
   },
   {
+    "id": 160,
+    "title": "Intersection of Two Linked Lists",
+    "slug": "intersection-of-two-linked-lists",
+    "difficulty": "Easy",
+    "topics": [
+      "Hash Table",
+      "Linked List",
+      "Two Pointers"
+    ]
+  },
+  {
     "id": 162,
     "title": "Find Peak Element",
     "slug": "find-peak-element",

@@ -103,6 +103,7 @@ Here are all of the problems that I have solved on the LeetCode platform:
 | [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) | 153 | Medium | Array, Binary Search |
 | [Find Minimum in Rotated Sorted Array II](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/) | 154 | Hard | Array, Binary Search |
 | [Min Stack](https://leetcode.com/problems/min-stack/) | 155 | Medium | Stack, Design |
+| [Intersection of Two Linked Lists](https://leetcode.com/problems/intersection-of-two-linked-lists/) | 160 | Easy | Hash Table, Linked List, Two Pointers |
 | [Find Peak Element](https://leetcode.com/problems/find-peak-element/) | 162 | Medium | Array, Binary Search |
 | [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | 167 | Medium | Array, Two Pointers, Binary Search |
 | [Majority Element](https://leetcode.com/problems/majority-element/) | 169 | Easy | Array, Hash Table, Divide and Conquer, Sorting, Counting |
