@@ -6,12 +6,6 @@ class Solution:
         """
         Rotate an array to the right by k steps.
 
-        Given an integer array nums, rotate the array to the
-        right by k steps, where k is non-negative.
-
-        Try to come up with as many solutions as you can.
-        Could you do it in-place with O(1) extra space?
-
         Approach:
         - Reverse all numbers to correct positions in reverse order
         - Reverse k numbers back to correct order
@@ -21,8 +15,6 @@ class Solution:
         - Time: O(n)
         - Space: O(1)
         """
-        if k < 0:
-            raise ValueError("Assume k is non-negative")
         op_count = k % len(nums)
         n = len(nums) - 1
         self._reverse(nums, 0, n)
