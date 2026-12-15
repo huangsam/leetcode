@@ -1323,6 +1323,19 @@
     ]
   },
   {
+    "id": 236,
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "difficulty": "Medium",
+    "topics": [
+      "Tree",
+      "Depth-First Search",
+      "Binary Tree",
+      "Binary Lifting",
+      "Lowest Common Ancestor"
+    ]
+  },
+  {
     "id": 238,
     "title": "Product of Array Except Self",
     "slug": "product-of-array-except-self",
