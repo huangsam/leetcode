@@ -6,10 +6,8 @@ class Solution:
         """
         Find the starting and ending position of a target value.
 
-        Perform two binary searches: one to find the leftmost index where nums[i] >= target,
-        another for the rightmost where nums[i] <= target.
-
-        If the range is valid and nums[left] == target, return [left, right], else [-1, -1].
+        Perform two closed searches, where the first finds the left boundary
+        and the second finds the right boundary.
 
         Complexity:
         - Time: O(log(n))
@@ -17,13 +15,9 @@ class Solution:
         """
         if not nums:
             return [-1, -1]
-
-        left = self._findBoundary(nums, target, True)
-        if left == -1:
-            return [-1, -1]
-
-        right = self._findBoundary(nums, target, False)
-        return [left, right]
+        lhs = self._findBoundary(nums, target, True)
+        rhs = self._findBoundary(nums, target, False)
+        return [-1, -1] if lhs == -1 else [lhs, rhs]
 
     def _findBoundary(self, nums: list[int], target: int, find_left: bool) -> int:
         """Binary search to find leftmost or rightmost occurrence."""
@@ -32,10 +26,8 @@ class Solution:
 
         while lo <= hi:
             mid = lo + (hi - lo) // 2
-
             if nums[mid] == target:
                 result = mid
-                # Continue searching in the appropriate direction
                 if find_left:
                     hi = mid - 1  # Search left for first occurrence
                 else:
