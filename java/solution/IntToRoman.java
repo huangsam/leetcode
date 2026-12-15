@@ -13,7 +13,7 @@ public class IntToRoman {
      * <p>Complexity:
      *
      * <ul>
-     *     <li>Time: O(1)</li>
+     *     <li>Time: O(L) where L is constant</li>
      *     <li>Space: O(1)</li>
      * </ul>
      */
