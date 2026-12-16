@@ -127,6 +127,7 @@ Here are all of the problems that I have solved on the LeetCode platform:
 | [Summary Ranges](https://leetcode.com/problems/summary-ranges/) | 228 | Easy | Array |
 | [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | 230 | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree |
 | [Palindrome Linked List](https://leetcode.com/problems/palindrome-linked-list/) | 234 | Easy | Linked List, Two Pointers, Stack, Recursion |
+| [Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) | 235 | Medium | Tree, Depth-First Search, Binary Search Tree, Binary Tree, Binary Lifting, Lowest Common Ancestor |
 | [Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) | 236 | Medium | Tree, Depth-First Search, Binary Tree, Binary Lifting, Lowest Common Ancestor |
 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | 238 | Medium | Array, Prefix Sum |
 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | 242 | Easy | Hash Table, String, Sorting |
