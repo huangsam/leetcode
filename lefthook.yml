@@ -13,6 +13,6 @@ pre-commit:
     ruff-check:
       glob: "*.py"
       run: uv run --locked ruff check python
-    mypy-check:
+    ty-check:
       glob: "*.py"
-      run: uv run --locked mypy python
+      run: uv run --locked ty check python

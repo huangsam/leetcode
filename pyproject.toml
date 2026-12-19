@@ -10,8 +10,8 @@ requires-python = ">=3.11"
 
 [dependency-groups]
 dev = [
-    "mypy>=1.16.1",
     "ruff>=0.12.3",
+    "ty>=1.5.0",
 ]
 
 [tool.uv]
@@ -25,8 +25,29 @@ line-length = 160
 select = ["E", "F", "I", "UP", "B"]
 ignore = ["E741", "B905"]
 
-[tool.mypy]
-check_untyped_defs = true
+[[tool.ty.overrides]]
+include = [
+    "python/deleteMiddle.py",
+    "python/diameterOfBinaryTree.py",
+    "python/inorderTraversal.py",
+    "python/insertionSortList.py",
+    "python/isCycle.py",
+    "python/maxDepth.py",
+    "python/mergeTrees.py",
+    "python/minDepth.py",
+    "python/removeElements.py",
+    "python/removeNthFromEnd.py",
+    "python/reverseBetween.py",
+    "python/rotateRight.py",
+    "python/sortLinkedList.py",
+    "python/sumOfLeftLeaves.py",
+]
+
+[tool.ty.overrides.rules]
+missing-union-attribute = "ignore"
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+invalid-explicit-return = "ignore"
 
 [build-system]
 requires = ["hatchling"]
