@@ -23,13 +23,12 @@ class Solution:
 
         while idx < length:
             if flowerbed[idx] == 0:
-                # Treat the boundaries as if they are 0s
+                # Treat list boundaries as if they are 0s
                 prev_is_empty = idx == 0 or flowerbed[idx - 1] == 0
                 next_is_empty = idx == length - 1 or flowerbed[idx + 1] == 0
 
                 if prev_is_empty and next_is_empty:
-                    # Plant the flower!
-                    # We must modify the bed so the NEXT check knows this spot is now full
+                    # Modify bed so that next check knows idx is filled
                     flowerbed[idx] = 1
                     count += 1
 
@@ -38,4 +37,4 @@ class Solution:
 
             idx += 1
 
-        return count >= n
+        return False
