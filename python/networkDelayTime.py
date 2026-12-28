@@ -11,7 +11,7 @@ class Solution:
         Note that times[i] = (ui, vi, wi) where ui, vi is the directed rel and wi
         is the cost.
 
-        The key insight is using a min-heap for BFS instead of a deque since the]
+        The key insight is using a min-heap for BFS instead of a deque since the
         cost of each hop is NOT just the value 1.
 
         Complexity:
