@@ -205,7 +205,7 @@ def sync():
     problems_json_path = Path("problems.json")
 
     # Load existing problems from JSON cache
-    existing_problems = {}
+    existing_problems: dict[int, dict[str, Any]] = {}
     if problems_json_path.exists():
         with open(problems_json_path, encoding="utf-8") as f:
             problems_data = json.load(f)
