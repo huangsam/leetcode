@@ -1999,6 +1999,17 @@
     ]
   },
   {
+    "id": 1091,
+    "title": "Shortest Path in Binary Matrix",
+    "slug": "shortest-path-in-binary-matrix",
+    "difficulty": "Medium",
+    "topics": [
+      "Array",
+      "Breadth-First Search",
+      "Matrix"
+    ]
+  },
+  {
     "id": 1143,
     "title": "Longest Common Subsequence",
     "slug": "longest-common-subsequence",
