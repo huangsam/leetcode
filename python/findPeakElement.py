@@ -18,7 +18,6 @@ class Solution:
         lo, hi = 0, len(nums) - 1
 
         while lo < hi:
-            # Avoid mid overflow by using the formula below
             mid = lo + (hi - lo) // 2
 
             if nums[mid] < nums[mid + 1]:
