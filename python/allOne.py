@@ -14,8 +14,11 @@ class AllOne:
     Design a data structure to store the strings' count with the ability
     to return the strings with minimum and maximum counts.
 
-    Use a doubly-linked list of bucket nodes, paired alongside a dict
-    mapping of key to BucketNode.
+    Approach:
+    - Use doubly-linked list of buckets for storing keys by freq
+    - Pair this with a mapping of keys to buckets for fast access
+    - Use inc, dec to maintain the bucket list and mapping
+    - Return min and max using the head and tail respectively
 
     Complexity:
     - Time: O(1) for all operations
