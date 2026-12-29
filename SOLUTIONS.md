@@ -145,6 +145,7 @@ Here are all of the problems that I have solved on the LeetCode platform:
 | [Power of Four](https://leetcode.com/problems/power-of-four/) | 342 | Easy | Math, Bit Manipulation, Recursion |
 | [Reverse String](https://leetcode.com/problems/reverse-string/) | 344 | Easy | Two Pointers, String |
 | [Reverse Vowels of a String](https://leetcode.com/problems/reverse-vowels-of-a-string/) | 345 | Easy | Two Pointers, String |
+| [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | 347 | Medium | Array, Hash Table, Divide and Conquer, Sorting, Heap (Priority Queue), Bucket Sort, Counting, Quickselect |
 | [Insert Delete GetRandom O(1)](https://leetcode.com/problems/insert-delete-getrandom-o1/) | 380 | Medium | Array, Hash Table, Math, Design, Randomized |
 | [Ransom Note](https://leetcode.com/problems/ransom-note/) | 383 | Easy | Hash Table, String, Counting |
 | [Find the Difference](https://leetcode.com/problems/find-the-difference/) | 389 | Easy | Hash Table, String, Bit Manipulation, Sorting |

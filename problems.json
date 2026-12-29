@@ -1533,6 +1533,22 @@
     ]
   },
   {
+    "id": 347,
+    "title": "Top K Frequent Elements",
+    "slug": "top-k-frequent-elements",
+    "difficulty": "Medium",
+    "topics": [
+      "Array",
+      "Hash Table",
+      "Divide and Conquer",
+      "Sorting",
+      "Heap (Priority Queue)",
+      "Bucket Sort",
+      "Counting",
+      "Quickselect"
+    ]
+  },
+  {
     "id": 380,
     "title": "Insert Delete GetRandom O(1)",
     "slug": "insert-delete-getrandom-o1",
