@@ -19,10 +19,8 @@ class Solution:
 
         for idx, num in enumerate(nums):
             complement = target - num
-
             if complement in seen_numbers:
                 return [seen_numbers[complement], idx]
-
             seen_numbers[num] = idx
 
         raise RuntimeError("There should be exactly one solution")
