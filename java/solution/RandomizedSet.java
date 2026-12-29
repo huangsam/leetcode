@@ -19,6 +19,16 @@ class RandomizedSet {
     private final List<Integer> values;
     private final Map<Integer, Integer> valueToIndex;
 
+    /**
+     * Initializes an empty set.
+     *
+     * <p>Complexity:
+     *
+     * <ul>
+     *     <li>Time: O(1)</li>
+     *     <li>Space: O(1)</li>
+     * </ul>
+     */
     public RandomizedSet() {
         values = new ArrayList<>();
         valueToIndex = new HashMap<>();
@@ -31,8 +41,8 @@ class RandomizedSet {
      * <p>Complexity:
      *
      * <ul>
-     *     <li>Time: O(1)</li>
-     *     <li>Space: O(n)</li>
+     *     <li>Time: Expected O(1)</li>
+     *     <li>Space: O(1) auxiliary; O(n) total set storage</li>
      * </ul>
      */
     public boolean insert(int val) {
@@ -44,6 +54,17 @@ class RandomizedSet {
         return true;
     }
 
+    /**
+     * Removes a value from the set, returning true if it was present. Replaces
+     * the removed element with the last element to keep removal constant-time.
+     *
+     * <p>Complexity:
+     *
+     * <ul>
+     *     <li>Time: Expected O(1)</li>
+     *     <li>Space: O(1)</li>
+     * </ul>
+     */
     public boolean remove(int val) {
         if (!valueToIndex.containsKey(val)) {
             return false;
@@ -62,6 +83,16 @@ class RandomizedSet {
         return true;
     }
 
+    /**
+     * Returns a uniformly selected value from the non-empty set.
+     *
+     * <p>Complexity:
+     *
+     * <ul>
+     *     <li>Time: O(1)</li>
+     *     <li>Space: O(1)</li>
+     * </ul>
+     */
     public int getRandom() {
         return values.get(new Random().nextInt(values.size()));
     }
