@@ -155,6 +155,7 @@ Here are all of the problems that I have solved on the LeetCode platform:
 | [Fizz Buzz](https://leetcode.com/problems/fizz-buzz/) | 412 | Easy | Math, String, Simulation |
 | [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) | 416 | Medium | Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack |
 | [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) | 424 | Medium | Hash Table, String, Sliding Window |
+| [All O`one Data Structure](https://leetcode.com/problems/all-oone-data-structure/) | 432 | Hard | Hash Table, Linked List, Design, Doubly-Linked List |
 | [Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/) | 438 | Medium | Hash Table, String, Sliding Window |
 | [Find All Duplicates in an Array](https://leetcode.com/problems/find-all-duplicates-in-an-array/) | 442 | Medium | Array, Hash Table, Sorting |
 | [String Compression](https://leetcode.com/problems/string-compression/) | 443 | Medium | Two Pointers, String |

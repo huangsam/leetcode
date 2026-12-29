@@ -6,6 +6,7 @@ When working on `python/` files:
 - Add docstring explaining the approach and time/space complexity
 - Test solution with python interpreter before committing
 - Run `uv run ruff check`, `uv run ruff format --check`, and `uv run ty check` on modified files
+- Use shared `ty` overrides for judge-node typing issues in linked-list/tree solutions
 
 When working on `java/solution/` files:
 - Add problem URL to the first line: `// https://leetcode.com/problems/...`

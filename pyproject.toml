@@ -27,6 +27,7 @@ ignore = ["E741", "B905"]
 
 [[tool.ty.overrides]]
 include = [
+    "python/allOne.py",
     "python/deleteMiddle.py",
     "python/diameterOfBinaryTree.py",
     "python/inorderTraversal.py",
