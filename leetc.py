@@ -67,7 +67,6 @@ def get_urls() -> tuple[dict[str, set[str]], set[str]]:
     urls: dict[str, set[str]] = {}  # url -> set of languages
     missing_files: set[str] = set()
 
-    # Map directories to their language and file patterns
     dir_configs = {
         "python": ("Python", ".py"),
         "java/solution": ("Java", ".java"),
@@ -91,7 +90,7 @@ def get_urls() -> tuple[dict[str, set[str]], set[str]]:
                                     urls[url] = set()
                                 urls[url].add(lang)
                                 has_url = True
-                                break  # No need to check further lines
+                                break
                 except Exception as e:
                     click.echo(f"Error reading {file_path}: {e}", err=True)
                 if not has_url:
@@ -205,7 +204,6 @@ def sync():
     """Sync problems.json and SOLUTIONS.md with the latest solved problems from Python and Java files."""
     problems_json_path = Path("problems.json")
 
-    # Load existing problems from JSON cache
     existing_problems: dict[int, dict[str, Any]] = {}
     if problems_json_path.exists():
         with open(problems_json_path, encoding="utf-8") as f:
@@ -217,7 +215,6 @@ def sync():
     existing_slugs = {p["slug"] for p in existing_problems.values()}
     click.echo(f"Loaded {len(existing_problems)} problems from cache.")
 
-    # Get all problem URLs from source files
     urls, _ = get_urls()
     all_slugs = set()
     for url in urls:
@@ -225,11 +222,9 @@ def sync():
         if match:
             all_slugs.add(match.group(1))
 
-    # Find new slugs not in cache
     new_slugs = all_slugs - existing_slugs
     click.echo(f"Found {len(new_slugs)} new problems to fetch.")
 
-    # Fetch details for new problems
     with httpx.Client(timeout=TIMEOUT) as client:
         for slug in sorted(new_slugs):
             click.echo(f"Fetching details for '{slug}'...")
@@ -254,14 +249,12 @@ def sync():
     # Filter to only problems that exist in source files
     active_problems = {qid: problem for qid, problem in existing_problems.items() if problem["slug"] in all_slugs}
 
-    # Save updated cache to JSON
     problems_list = sorted(active_problems.values(), key=lambda x: x["id"])
     with open(problems_json_path, "w", encoding="utf-8") as f:
         json.dump(problems_list, f, indent=2)
 
     click.echo(f"Updated problems.json with {len(problems_list)} problems.")
 
-    # Generate SOLUTIONS.md from the cache
     header = """# LeetCode Problems Summary
 
 Here are all of the problems that I have solved on the LeetCode platform:
@@ -282,7 +275,6 @@ Here are all of the problems that I have solved on the LeetCode platform:
 
     new_content = header + "\n".join(rows) + "\n"
 
-    # Write SOLUTIONS.md
     solutions_path = Path("SOLUTIONS.md")
     with open(solutions_path, "w", encoding="utf-8") as f:
         f.write(new_content)
