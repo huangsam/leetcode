@@ -17,6 +17,16 @@ public class MinStack {
     private final Deque<Integer> standard;
     private final Deque<Integer> minimum;
 
+    /**
+     * Initializes empty stacks.
+     *
+     * <p>Complexity:
+     *
+     * <ul>
+     *     <li>Time: O(1)</li>
+     *     <li>Space: O(1)</li>
+     * </ul>
+     */
     public MinStack() {
         standard = new LinkedList<>();
         minimum = new LinkedList<>();
@@ -31,7 +41,7 @@ public class MinStack {
      *
      * <ul>
      *     <li>Time: O(1)</li>
-     *     <li>Space: O(n)</li>
+     *     <li>Space: O(1) auxiliary; O(n) total stack storage</li>
      * </ul>
      */
     public void push(int val) {
@@ -41,6 +51,16 @@ public class MinStack {
         }
     }
 
+    /**
+     * Removes the top value if the stack is non-empty.
+     *
+     * <p>Complexity:
+     *
+     * <ul>
+     *     <li>Time: O(1)</li>
+     *     <li>Space: O(1)</li>
+     * </ul>
+     */
     public void pop() {
         if (standard.isEmpty()) {
             return;
@@ -51,10 +71,30 @@ public class MinStack {
         }
     }
 
+    /**
+     * Returns the top value of the non-empty stack.
+     *
+     * <p>Complexity:
+     *
+     * <ul>
+     *     <li>Time: O(1)</li>
+     *     <li>Space: O(1)</li>
+     * </ul>
+     */
     public int top() {
         return standard.getFirst();
     }
 
+    /**
+     * Returns the minimum value in the non-empty stack.
+     *
+     * <p>Complexity:
+     *
+     * <ul>
+     *     <li>Time: O(1)</li>
+     *     <li>Space: O(1)</li>
+     * </ul>
+     */
     public int getMin() {
         return minimum.getFirst();
     }
