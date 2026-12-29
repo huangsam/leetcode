@@ -1,4 +1,5 @@
 import json
+import random
 import re
 import time
 from pathlib import Path
@@ -287,6 +288,125 @@ Here are all of the problems that I have solved on the LeetCode platform:
         f.write(new_content)
 
     click.echo("SOLUTIONS.md updated successfully.")
+
+
+def load_solved_slugs() -> set[str]:
+    """Load solved problem slugs from problems.json, if available."""
+    problems_json_path = Path("problems.json")
+    if not problems_json_path.exists():
+        return set()
+    try:
+        with open(problems_json_path, encoding="utf-8") as f:
+            problems: list[dict[str, Any]] = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        raise click.ClickException(f"Could not read {problems_json_path}: {e}") from e
+    return {p["slug"] for p in problems if "slug" in p}
+
+
+def load_study_categories() -> dict[str, dict[str, Any]]:
+    """Load all category JSON files from study/."""
+    study_dir = Path("study")
+    if not study_dir.exists():
+        raise click.ClickException("study/ directory not found. Create study/*.json files to use this command.")
+
+    categories: dict[str, dict[str, Any]] = {}
+    for path in sorted(study_dir.glob("*.json")):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data: dict[str, Any] = json.load(f)
+        except (OSError, json.JSONDecodeError) as e:
+            raise click.ClickException(f"Could not read {path}: {e}") from e
+        topic = str(data.get("topic") or path.stem)
+        categories[topic] = data
+    return categories
+
+
+@cli.command()
+@click.argument("category", required=False)
+@click.option(
+    "--tier",
+    type=click.Choice(["core", "optional", "all"], case_sensitive=False),
+    default="all",
+    show_default=True,
+    help="Filter problems by tier.",
+)
+@click.option("--unsolved", is_flag=True, help="Show only problems not yet in problems.json.")
+@click.option("--random", "pick_random", is_flag=True, help="Pick a single random matching problem for recall.")
+def study(category: str | None, tier: str, unsolved: bool, pick_random: bool) -> None:
+    """Browse study/*.json recall lists cross-referenced with problems.json."""
+    categories = load_study_categories()
+    if not categories:
+        click.echo("No study/*.json files found.")
+        return
+
+    solved_slugs = load_solved_slugs()
+    selected_tier = tier.casefold()
+    tiers = ["core", "optional"] if selected_tier == "all" else [selected_tier]
+
+    if category is not None:
+        key = category.casefold()
+        match_key = next((k for k in categories if k.casefold() == key), None)
+        if match_key is None:
+            available = ", ".join(sorted(categories))
+            raise click.ClickException(f"Unknown study category '{category}'. Available: {available}")
+        selected_categories = {match_key: categories[match_key]}
+    else:
+        selected_categories = categories
+
+    if pick_random:
+        candidates: list[tuple[str, str, dict[str, Any], bool]] = []
+        for topic, data in selected_categories.items():
+            for t in tiers:
+                for item in data.get(t, []):
+                    is_solved = item["slug"] in solved_slugs
+                    if unsolved and is_solved:
+                        continue
+                    candidates.append((topic, t, item, is_solved))
+        if not candidates:
+            click.echo("No study problems match the supplied filters.")
+            return
+        topic, t, item, is_solved = random.choice(candidates)
+        mark = "x" if is_solved else " "
+        url = f"https://leetcode.com/problems/{item['slug']}/"
+        click.echo(f"[{mark}] {item['id']}. {item['title']} ({item['difficulty']}) [{topic}/{t}]")
+        click.echo(f"    {url}")
+        if focus := item.get("focus"):
+            click.echo(f"    Focus: {focus}")
+        return
+
+    if category is None and not unsolved and selected_tier == "all":
+        click.echo("Study categories:")
+        for topic, data in selected_categories.items():
+            core = data.get("core", [])
+            optional = data.get("optional", [])
+            core_done = sum(1 for p in core if p["slug"] in solved_slugs)
+            opt_done = sum(1 for p in optional if p["slug"] in solved_slugs)
+            click.echo(f"  {topic:<16} {data.get('title', topic):<26} core {core_done}/{len(core)}  optional {opt_done}/{len(optional)}")
+        return
+
+    for idx, (topic, data) in enumerate(selected_categories.items()):
+        if idx > 0:
+            click.echo("")
+        click.echo(f"== {data.get('title', topic)} ({topic}) ==")
+        shown_any = False
+        for t in tiers:
+            items = [p for p in data.get(t, []) if not (unsolved and p["slug"] in solved_slugs)]
+            if not items:
+                continue
+            shown_any = True
+            click.echo(f"\n[{t.capitalize()}]")
+            for item in items:
+                mark = "x" if item["slug"] in solved_slugs else " "
+                url = f"https://leetcode.com/problems/{item['slug']}/"
+                click.echo(f"  [{mark}] {item['id']}. {item['title']} ({item['difficulty']}) | {url}")
+                if focus := item.get("focus"):
+                    click.echo(f"      {focus}")
+        if not shown_any:
+            click.echo("  (no matching problems)")
+        if category is not None and (checklist := data.get("checklist")):
+            click.echo("\n[Checklist]")
+            for question in checklist:
+                click.echo(f"  - {question}")
 
 
 if __name__ == "__main__":
