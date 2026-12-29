@@ -384,12 +384,13 @@ def study(category: str | None, tier: str, unsolved: bool, pick_random: bool) ->
 
     if category is None and not unsolved and selected_tier == "all":
         click.echo("Study categories:")
+        topic_width = max(len(t) for t in selected_categories)
         for topic, data in selected_categories.items():
             core = data.get("core", [])
             optional = data.get("optional", [])
             core_done = sum(1 for p in core if p["slug"] in solved_slugs)
             opt_done = sum(1 for p in optional if p["slug"] in solved_slugs)
-            click.echo(f"  {topic:<16} {data.get('title', topic):<26} core {core_done}/{len(core)}  optional {opt_done}/{len(optional)}")
+            click.echo(f"  {topic:<{topic_width}}  {data.get('title', topic):<26} core {core_done}/{len(core)}  optional {opt_done}/{len(optional)}")
         return
 
     for idx, (topic, data) in enumerate(selected_categories.items()):
