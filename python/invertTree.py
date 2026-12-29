@@ -18,11 +18,9 @@ class Solution:
         if root is None:
             return None
 
-        # Swap the left and right children
         if root.left or root.right:
             root.left, root.right = root.right, root.left
 
-        # Recursively invert the left and right subtrees
         root.left = self.invertTree(root.left)
         root.right = self.invertTree(root.right)
 
