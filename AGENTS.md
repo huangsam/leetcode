@@ -16,6 +16,9 @@ When working on `java/solution/` files:
 When adding new solutions:
 - Run `uv run leetc.py sync` to update `problems.json` and `SOLUTIONS.md`
 
+Comment guidelines:
+- Keep phase, invariant/math, edge-case, and direction comments; skip obvious narration
+
 When suggesting new problems to solve:
 - If `study/*.json` exists, check `uv run leetc.py study --unsolved` first
 - Look at what has been solved in `problems.json`
