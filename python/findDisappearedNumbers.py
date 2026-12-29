@@ -6,9 +6,9 @@ class Solution:
         """
         Find all numbers that disappeared from an array of size n.
 
-        Use the array itself to mark presence: for each num, negate nums[abs(num)-1].
-
-        Then iterate, if nums[i] > 0, i+1 is missing.
+        Since each value in the array matches 1..n, we can use the value
+        to "mark" each array index as negative. Then we can check the array
+        to see which indices were not marked, i.e. missing.
 
         Complexity:
         - Time: O(n)
