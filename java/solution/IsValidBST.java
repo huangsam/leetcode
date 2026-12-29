@@ -32,12 +32,10 @@ public class IsValidBST {
             return true;
         }
 
-        // Check if current node violates BST property
         if ((min != null && node.val <= min) || (max != null && node.val >= max)) {
             return false;
         }
 
-        // Recursively validate left and right subtrees with updated bounds
         return isValidBST(node.left, min, node.val)
             && isValidBST(node.right, node.val, max);
     }
@@ -58,13 +56,11 @@ public class IsValidBST {
         TreeNode lastVisited = null;
 
         while (curr != null || !stack.isEmpty()) {
-            // 1. Reach the leftmost node of the current subtree
             while (curr != null) {
                 stack.push(curr);
                 curr = curr.left;
             }
 
-            // 2. Process the node
             curr = stack.pop();
 
             // Check BST property: Current must be strictly greater than last
@@ -73,7 +69,6 @@ public class IsValidBST {
             }
             lastVisited = curr;
 
-            // 3. Now move to the right child
             curr = curr.right;
         }
 

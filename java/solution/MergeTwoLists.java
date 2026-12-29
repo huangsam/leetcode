@@ -27,10 +27,10 @@ public class MergeTwoLists {
         ListNode current = dummy;
         while (list1 != null && list2 != null) {
             if (list1.val < list2.val) {
-                current.next = list1; // Reuse existing node
+                current.next = list1;
                 list1 = list1.next;
             } else {
-                current.next = list2; // Reuse existing node
+                current.next = list2;
                 list2 = list2.next;
             }
             current = current.next;

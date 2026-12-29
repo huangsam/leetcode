@@ -34,8 +34,8 @@ public class GasStation {
             totalDifference += difference;
             currentGas += difference;
             if (currentGas < 0) {
-                currentGas = 0; // Reset currentGas gas
-                result = i + 1; // Look for next starting point
+                currentGas = 0;
+                result = i + 1;
             }
         }
         return (totalDifference < 0) ? -1 : result;

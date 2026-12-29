@@ -37,7 +37,6 @@ public class MinimumArrows {
         int count = 1;
         int previousEnd = points[0][1];
 
-        // Count the number of non-overlapping intervals
         for (int i = 1; i < points.length; i++) {
             if (points[i][0] > previousEnd) {
                 count++;

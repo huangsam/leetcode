@@ -30,7 +30,7 @@ public class BinaryTreeRightSide {
         Deque<DepthNode> deque = new ArrayDeque<>();
         deque.addFirst(new DepthNode(1, root));
 
-        while (!deque.isEmpty()) { // BFS traversal
+        while (!deque.isEmpty()) {
             DepthNode current = deque.removeLast();
             if (current.node == null) {
                 continue;

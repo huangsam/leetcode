@@ -31,7 +31,7 @@ public class ReverseInteger {
             // Overflow check BEFORE multiplication/addition
             // Prevents `reversedNum * 10 + digit` from wrapping around
             if (reversedNum > INT_MAX / 10 || (reversedNum == INT_MAX / 10 && digit > 7)) {
-                return 0; // Overflow detected
+                return 0;
             }
 
             reversedNum = reversedNum * 10 + digit;

@@ -34,19 +34,16 @@ public class KthSmallestBST {
             return null;
         }
 
-        // Search left subtree first
         TreeNode left = helper(root.left, k, counter);
         if (left != null) {
-            return left; // Found in left subtree
+            return left;
         }
 
-        // Process current node
         counter.count++;
         if (counter.count == k) {
             return root;
         }
 
-        // Search right subtree
         return helper(root.right, k, counter);
     }
 

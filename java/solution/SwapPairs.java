@@ -21,24 +21,18 @@ class SwapPairs {
         ListNode prev = dummy;
         ListNode curr = head;
 
-        // Handle all pair swaps first
         while (curr != null && curr.next != null) {
             ListNode nxt = curr.next;
             ListNode tmp = nxt.next;
 
-            // Swap positions and links
             nxt.next = curr;
             curr.next = tmp;
-
-            // Link prev to swapped nxt
             prev.next = nxt;
 
-            // Advance to the next pair
             prev = curr;
             curr = curr.next;
         }
 
-        // Handle final node as last step
         if (curr != null) {
             prev.next = curr;
         }

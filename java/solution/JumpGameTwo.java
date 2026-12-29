@@ -29,10 +29,7 @@ public class JumpGameTwo {
                 farthest = Math.max(farthest, i + nums[i]);
             }
 
-            // Set near pointer to the next range
             near = far + 1;
-
-            // Set far pointer to the farthest point
             far = farthest;
 
             jumps++;

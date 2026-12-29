@@ -25,7 +25,6 @@ public class PalindromeLinkedList {
      * </ul>
      */
     public boolean isPalindrome(ListNode head) {
-        // Handle edge cases with 0 or 1 node
         if (head == null || head.next == null) {
             return true;
         }

@@ -39,7 +39,6 @@ public class ProductExceptSelf {
         int[] result = new int[nums.length];
         Arrays.fill(result, 1);
 
-        // Apply left and right transforms together
         for (int l = 0, r = result.length - 1; l < result.length; l++, r--) {
             result[l] *= leftProduct;
             leftProduct *= nums[l];

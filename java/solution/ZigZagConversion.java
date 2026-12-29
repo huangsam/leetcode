@@ -25,7 +25,7 @@ public class ZigZagConversion {
      */
     public String convert(String s, int numRows) {
         if (numRows == 1) {
-            return s; // No zigzag conversion needed
+            return s;
         }
 
         StringBuilder[] rows = new StringBuilder[numRows];
@@ -41,9 +41,9 @@ public class ZigZagConversion {
 
             // Change direction only when hitting actual boundaries
             if (depth == 0) {
-                direction = 1;  // At top, must go down
+                direction = 1;
             } else if (depth == numRows - 1) {
-                direction = -1; // At bottom, must go up
+                direction = -1;
             }
 
             depth += direction;
