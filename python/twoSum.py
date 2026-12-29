@@ -7,11 +7,8 @@ class Solution:
         Find two numbers that add up to a target value.
 
         Use a hashmap to store the numbers we have seen so far along with their indices.
-        For each number in the array, calculate its complement (target - num) and check
-        if it exists in the hashmap. If it does, return the indices; otherwise, add
-        the current number to the hashmap.
-
-        This approach ensures we find the pair in a single pass through the array.
+        For each number in the array, calculate its complement and act upon whether it
+        exists in the hashmap. This approach ensures we find the pair in a single pass.
 
         Complexity:
         - Time: O(n)
