@@ -2,7 +2,7 @@
 
 
 class BucketNode:
-    def __init__(self, freq: int):
+    def __init__(self, freq: int) -> None:
         self.next = None
         self.prev = None
         self.set = set()
@@ -22,12 +22,27 @@ class AllOne:
     - Space: O(n) for n items
     """
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.head = BucketNode(0)
         self.tail = BucketNode(0)
         self.head.next = self.tail
         self.tail.prev = self.head
         self.mapping = {}
+
+    def _insert_after(self, node: BucketNode, bucket: BucketNode) -> None:
+        """Insert a bucket directly after a node in the linked list."""
+        following = node.next
+        node.next = bucket
+        bucket.prev = node
+        bucket.next = following
+        following.prev = bucket
+
+    def _remove_if_empty(self, bucket: BucketNode) -> None:
+        """Unlink a bucket when it contains no keys."""
+        if bucket.set:
+            return
+        bucket.prev.next = bucket.next
+        bucket.next.prev = bucket.prev
 
     def inc(self, key: str) -> None:
         if key not in self.mapping:
@@ -38,13 +53,7 @@ class AllOne:
 
             fresh = BucketNode(1)
             fresh.set.add(key)
-            fresh.prev = self.head
-
-            prior = self.head.next
-            self.head.next = fresh
-            fresh.next = prior
-            prior.prev = fresh
-
+            self._insert_after(self.head, fresh)
             self.mapping[key] = fresh
             return
 
@@ -53,19 +62,13 @@ class AllOne:
             exist.next.set.add(key)
             self.mapping[key] = exist.next
         else:
-            nxt = exist.next
             mid = BucketNode(exist.freq + 1)
             mid.set.add(key)
-            exist.next = mid
-            mid.prev = exist
-            mid.next = nxt
-            nxt.prev = mid
+            self._insert_after(exist, mid)
             self.mapping[key] = mid
 
         exist.set.remove(key)
-        if not exist.set:
-            exist.prev.next = exist.next
-            exist.next.prev = exist.prev
+        self._remove_if_empty(exist)
 
     def dec(self, key: str) -> None:
         if key not in self.mapping:
@@ -78,19 +81,13 @@ class AllOne:
             exist.prev.set.add(key)
             self.mapping[key] = exist.prev
         else:
-            prv = exist.prev
             mid = BucketNode(exist.freq - 1)
             mid.set.add(key)
-            exist.prev = mid
-            mid.next = exist
-            mid.prev = prv
-            prv.next = mid
+            self._insert_after(exist.prev, mid)
             self.mapping[key] = mid
 
         exist.set.remove(key)
-        if not exist.set:
-            exist.prev.next = exist.next
-            exist.next.prev = exist.prev
+        self._remove_if_empty(exist)
 
     def getMaxKey(self) -> str:
         if self.tail.prev is self.head:
