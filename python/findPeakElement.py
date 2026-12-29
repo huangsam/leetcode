@@ -5,11 +5,11 @@ class Solution:
     def findPeakElement(self, nums: list[int]) -> int:
         """
         Find a peak element in an array where nums[i] > nums[i+1] and nums[i] > nums[i-1].
+        Assume that a peak exists.
 
-        Use binary search: compare nums[mid] and nums[mid+1]. If nums[mid] <
-        nums[mid+1], peak in right half, else in left.
-
-        The peak exists due to the problem constraints.
+        Use binary search: compare nums[mid] and nums[mid+1] to determine how we
+        should move towards the peak. This works given the current mid approach.
+        If we compare nums[mid] and nums[mid-1], then lo/mid/hi would change.
 
         Complexity:
         - Time: O(log(n))
