@@ -21,19 +21,13 @@ class Solution:
         if grid[0][0] == 1 or grid[n - 1][n - 1] == 1:
             return -1
 
+        # fmt: off
         directions = [
-            # Row above
-            (-1, -1),
-            (-1, 0),
-            (-1, 1),
-            # Same row
-            (0, -1),
-            (0, 1),
-            # Row below
-            (1, -1),
-            (1, 0),
-            (1, 1),
+            (-1, -1), (-1, 0), (-1, 1),
+            ( 0, -1),          ( 0, 1),
+            ( 1, -1), ( 1, 0), ( 1, 1),
         ]
+        # fmt: on
 
         # Represents (row, col, dist)
         queue: deque[tuple[int, int, int]] = deque([(0, 0, 1)])
