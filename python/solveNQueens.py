@@ -18,8 +18,8 @@ class Solution:
         puzzle: list[str] = []
 
         cols: set[int] = set()
-        diag1: set[int] = set()
-        diag2: set[int] = set()
+        diag1: set[int] = set()  # row - col (\)
+        diag2: set[int] = set()  # row + col (/)
 
         def backtrack(row: int) -> None:
             # Base case: fully solved n-queens
