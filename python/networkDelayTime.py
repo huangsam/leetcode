@@ -37,7 +37,7 @@ class Solution:
             if len(visited) == n:
                 return time
 
-            for nei, weight in adj[node]:
+            for nei, weight in adj.get(node, ()):
                 if nei not in visited:
                     heapq.heappush(min_heap, (time + weight, nei))
 
