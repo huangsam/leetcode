@@ -24,10 +24,8 @@ class Solution:
 
         # Min-heap with (time_so_far, starting_node)
         min_heap = [(0, k)]
-        # Visited set for everything
         visited = set()
 
-        # Process nodes in order of smallest accumulated time
         while min_heap:
             time, node = heapq.heappop(min_heap)
             if node in visited:
@@ -41,5 +39,4 @@ class Solution:
                 if nei not in visited:
                     heapq.heappush(min_heap, (time + weight, nei))
 
-        # If heap empties before reaching all n nodes
         return -1

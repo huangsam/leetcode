@@ -16,7 +16,6 @@ class Solution:
         """
         # We are guaranteed one additional edge
         n = len(edges)
-        # Every node starts as its own root
         parent = list(range(n + 1))
 
         def find(x: int) -> int:

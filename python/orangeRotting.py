@@ -28,8 +28,6 @@ class Solution:
                 elif grid[i][j] == 2:
                     q.append((i, j))
 
-        # Every iteration runs rotten bfs, prepares the q for next
-        # iter and raises days by 1
         days_elapsed = 0
         while q and fresh_count > 0:
             for _ in range(len(q)):
@@ -38,7 +36,6 @@ class Solution:
                     i_adj = i + dir_i
                     j_adj = j + dir_j
                     if 0 <= i_adj < m and 0 <= j_adj < n:
-                        # Fresh -> rotten transition
                         if grid[i_adj][j_adj] == 1:
                             grid[i_adj][j_adj] = 2
                             fresh_count -= 1

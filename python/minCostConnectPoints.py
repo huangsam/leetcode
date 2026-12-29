@@ -18,7 +18,6 @@ class Solution:
         """
         n = len(points)
 
-        # Hold the total cost for each newly added point
         total_cost = 0
         # Prevent redundant work and wrong total at the end
         visited = set()
@@ -26,7 +25,6 @@ class Solution:
         min_heap = [(0, 0)]
 
         while min_heap:
-            # Choose the cheapest guy to minimize costs
             cost, i = heapq.heappop(min_heap)
 
             if i in visited:

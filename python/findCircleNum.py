@@ -22,7 +22,6 @@ class Solution:
         count = 0
 
         def dfs(city: int) -> None:
-            # Traversal visits city immediately
             visited.add(city)
 
             for j in range(n):

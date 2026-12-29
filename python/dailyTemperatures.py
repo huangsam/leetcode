@@ -20,11 +20,8 @@ class Solution:
         st: list[int] = []
 
         for i, temp in enumerate(temperatures):
-            # While a warmer temperature exists
             while st and temp > temperatures[st[-1]]:
                 j = st.pop()
-
-                # Store the number of days waiting until the warmer temp
                 answer[j] = i - j
 
             st.append(i)

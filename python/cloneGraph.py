@@ -27,17 +27,12 @@ class Solution:
         visited: dict[Node, Node] = {}
 
         def dfs(original_node: Node) -> Node:
-            # 1. Check Map
             if original_node in visited:
                 return visited[original_node]
 
-            # 2. Create Shell
             clone = Node(original_node.val, [])
-
-            # 3. Register
             visited[original_node] = clone
 
-            # 4. Link Neighbors
             for neighbor in original_node.neighbors:
                 clone.neighbors.append(dfs(neighbor))
 

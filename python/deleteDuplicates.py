@@ -21,14 +21,11 @@ class Solution:
         curr = head
 
         while curr:
-            # Check if current value appears multiple times
             if curr.next and curr.val == curr.next.val:
-                # Skip all nodes with the same value
                 val = curr.val
                 while curr and curr.val == val:
                     curr = curr.next
             else:
-                # Single occurrence, keep this node
                 prev.next = curr
                 prev = curr
                 curr = curr.next

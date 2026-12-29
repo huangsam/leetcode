@@ -24,10 +24,8 @@ class Solution:
             if ch in "({[":
                 stack.append(ch)
             else:
-                # Must have matching open bracket on stack
                 if not stack or stack[-1] != close_to_open[ch]:
                     return False
                 stack.pop()
 
-        # Valid if all brackets matched (stack empty)
         return len(stack) == 0

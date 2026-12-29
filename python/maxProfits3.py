@@ -18,9 +18,7 @@ class Solution:
         if n <= 1:
             return 0
 
-        # Best profit from lhs, moving forwards
         left = [0] * n
-        # Best profit from rhs, moving backwards
         right = [0] * n
 
         min_price = 10**5 + 1

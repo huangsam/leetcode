@@ -22,22 +22,18 @@ class Solution:
         - Time: O(m * n), where m is the number of rows and n is the number of columns in the board.
         - Space: O(1), in-place update using bit encoding.
         """
-        # First pass: compute next state and encode
         for i, row in enumerate(board):
             for j in range(len(row)):
                 next_state = self._getNextState(board, i, j)
                 board[i][j] = (next_state << 1) | (board[i][j] & 1)
 
-        # Second pass: update to next state
         for i, row in enumerate(board):
             for j in range(len(row)):
                 board[i][j] >>= 1
 
     def _getNextState(self, board: list[list[int]], row: int, col: int) -> int:
-        # Get current state using LSB
         current = board[row][col] & 1
 
-        # Calculate the number of live neighbors using LSB
         neighbor_live_count = 0
         for rd in (-1, 0, 1):
             for cd in (-1, 0, 1):

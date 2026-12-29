@@ -33,11 +33,9 @@ class Solution:
             right_idx = n - left_idx - 1
             left_num, right_num = nums[left_idx], nums[right_idx]
 
-            # Update answer with prefix and suffix products
             answer[left_idx] *= left_prefix
             answer[right_idx] *= right_suffix
 
-            # Update prefix and suffix products
             left_prefix *= left_num
             right_suffix *= right_num
         return answer

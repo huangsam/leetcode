@@ -22,13 +22,11 @@ class Solution:
             if nums[right] == 0:
                 current_zeros += 1
 
-            # Move left pointer in such a way that we have enough zeros
             while current_zeros > k:
                 if nums[left] == 0:
                     current_zeros -= 1
                 left += 1
 
-            # Get the largest valid interval
             max_ones = max(max_ones, right - left + 1)
 
         return max_ones

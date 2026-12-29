@@ -17,19 +17,16 @@ class Solution:
         - Time: O(n)
         - Space: O(n)
         """
-        # To check for discrepancies in mapping
         s_to_t: dict[str, str] = {}
         t_to_s: dict[str, str] = {}
 
         for ch_s, ch_t in zip(s, t):
-            # Check if s->t mapping exists and matches
             if ch_s in s_to_t:
                 if s_to_t[ch_s] != ch_t:
                     return False
             else:
                 s_to_t[ch_s] = ch_t
 
-            # Check if t->s mapping exists and matches (bijection)
             if ch_t in t_to_s:
                 if t_to_s[ch_t] != ch_s:
                     return False

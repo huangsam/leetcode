@@ -21,17 +21,14 @@ class Solution:
         - Time: O(n^2)
         - Memory: O(1)
         """
-        # Apply sorting as discussed
         nums.sort()
 
         # Setting a simple baseline instead of float("inf")
         closest_sum = nums[0] + nums[1] + nums[2]
 
-        # Proceed with the approach
         for i in range(len(nums) - 2):
             anchor = nums[i]
 
-            # Skip processing of dupes as the work is already done
             if i > 0 and nums[i] == nums[i - 1]:
                 continue
 
@@ -39,15 +36,12 @@ class Solution:
             while left < right:
                 cur_sum = anchor + nums[left] + nums[right]
 
-                # Abort if we have an exact match!
                 if cur_sum == target:
                     return cur_sum
 
-                # Update closest_sum if cur_sum is closer
                 if abs(target - cur_sum) < abs(target - closest_sum):
                     closest_sum = cur_sum
 
-                # Update pointer to compensate for target
                 if cur_sum < target:
                     left += 1
                 elif cur_sum > target:

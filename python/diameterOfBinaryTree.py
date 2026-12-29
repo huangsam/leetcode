@@ -26,10 +26,8 @@ class Solution:
             left_depth = depth(node.left)
             right_depth = depth(node.right)
 
-            # Update diameter if path through this node is longer
             self.diameter = max(self.diameter, left_depth + right_depth)
 
-            # Return depth of this subtree
             return max(left_depth, right_depth) + 1
 
         depth(root)

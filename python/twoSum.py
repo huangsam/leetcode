@@ -14,7 +14,6 @@ class Solution:
         - Time: O(n)
         - Space: O(n)
         """
-        # Keep track of the numbers we have seen so far and their indices
         seen_numbers: dict[int, int] = {}
 
         for idx, num in enumerate(nums):

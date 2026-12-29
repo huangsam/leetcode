@@ -21,11 +21,8 @@ class Solution:
             if mid_sq == x:
                 return mid
 
-            # Case 1: mid_sq is too small so we need to hunt up
             if mid_sq < x:
                 lo = mid + 1
-
-            # Case 2: mid_sq is too big so we need to hunt down
             else:
                 hi = mid - 1
 

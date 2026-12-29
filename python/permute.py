@@ -19,12 +19,10 @@ class Solution:
         n = len(nums)
 
         def backtrack(mask: int) -> None:
-            # Base case: we have collected all numbers in the path
             if len(path) == n:
                 res.append(path.copy())
                 return
 
-            # Recursive case: pick an available number and continue
             for i, num in enumerate(nums):
                 if not mask & (1 << i):
                     path.append(num)

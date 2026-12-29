@@ -14,7 +14,6 @@ class Solution:
         - Time: O(n)
         - Space: O(1)
         """
-        # For lowercase English letters
         counts = [0] * 26
 
         for letter in s:

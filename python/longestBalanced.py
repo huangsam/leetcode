@@ -30,18 +30,15 @@ class Solution:
 
         def push(node: int, s: int, e: int) -> None:
             """Pushes the lazy updates down to the children of the current node."""
-            # If it's a leaf node or there's nothing to push, exit
             if tree_lazy[node] == 0 or s == e:
                 # Safety clear the lazy value to prevent stale updates
                 tree_lazy[node] = 0
                 return
 
             v = tree_lazy[node]
-            # Left child
             tree_min[2 * node + 1] += v
             tree_max[2 * node + 1] += v
             tree_lazy[2 * node + 1] += v
-            # Right child
             tree_min[2 * node + 2] += v
             tree_max[2 * node + 2] += v
             tree_lazy[2 * node + 2] += v
@@ -77,9 +74,8 @@ class Solution:
             push(node, s, e)
             m = (s + e) // 2
 
-            # Binary search behavior: Always check the left side first
             res = find_leftmost_zero(2 * node + 1, s, m, l, r)
-            if res == -1:  # Only check right if left didn't have a zero
+            if res == -1:
                 res = find_leftmost_zero(2 * node + 2, m + 1, e, l, r)
             return res
 
@@ -94,7 +90,6 @@ class Solution:
             update(0, 0, n - 1, prev_idx + 1, i, diff)
             last_seen[val] = i
 
-            # Binary search through the tree for the earliest zero in the current valid window
             leftmost_l = find_leftmost_zero(0, 0, n - 1, 0, i)
             if leftmost_l != -1:
                 ans = max(ans, i - leftmost_l + 1)

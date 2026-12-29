@@ -14,7 +14,6 @@ class Solution:
         - Time: O(n * log(n))
         - Space: O(n)
         """
-        # Sort by start time, and then sort by end time
         intervals.sort()
 
         # Assume that there is at least one interval
@@ -24,11 +23,8 @@ class Solution:
             prev_interval = result[-1]
             new_interval = self._newInterval(prev_interval, curr_interval)
 
-            # For overlap use case
             if new_interval is not None:
                 result[-1] = new_interval
-
-            # For non-overlap use case
             else:
                 result.append(curr_interval)
 
@@ -38,11 +34,8 @@ class Solution:
         start_1, end_1 = first
         start_2, end_2 = second
 
-        # First partially overlaps second
         if start_2 <= end_1 <= end_2:
             return [start_1, end_2]
-
-        # First fully overlaps second
         elif end_1 > end_2:
             return [start_1, end_1]
 

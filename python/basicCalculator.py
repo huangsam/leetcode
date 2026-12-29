@@ -28,8 +28,6 @@ class Solution:
             if ch.isdigit():
                 num = num * 10 + int(ch)
 
-            # Check if it's an operator or the end of the string
-            # The 'or' condition acts as a trigger to process the number and current operator
             if ch in ("+", "-", "/", "*") or i == len(s) - 1:
                 match op:
                     case "+":
@@ -46,10 +44,7 @@ class Solution:
                         else:
                             stack.append(tmp // num)
 
-                # Reset num and update the operator
                 num = 0
-
-                # Update the operator to the current character
                 op = ch
 
         return sum(stack)

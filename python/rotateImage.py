@@ -28,7 +28,6 @@ class Solution:
                 end = start + size - 1
                 forward, backward = start + i, end - i
 
-                # store top
                 top = matrix[start][forward]
 
                 # top <- left
@@ -45,6 +44,4 @@ class Solution:
 
             # decrease size by 2, since N-S-E-W all reduce by 1
             size -= 2
-
-            # move starting position to (i + 1, j + 1)
             start += 1

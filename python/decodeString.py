@@ -22,22 +22,15 @@ class Solution:
                 current_num = current_num * 10 + int(char)
 
             elif char == "[":
-                # We hit a bracket: Save the context
-                # Push the current string and the multiplier onto the stack
                 stack.append((current_str, current_num))
-                # Reset for the new inner content
                 current_str = ""
                 current_num = 0
 
             elif char == "]":
-                # End of a block: Pop the last saved context
                 last_str, num = stack.pop()
-                # The new current_str is:
-                # The string before the bracket + (multiplier * inner string)
                 current_str = last_str + (num * current_str)
 
             else:
-                # Just a normal letter: Add it to our current working string
                 current_str += char
 
         return current_str

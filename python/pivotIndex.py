@@ -15,10 +15,8 @@ class Solution:
         left_sum = 0
 
         for i, j in enumerate(nums):
-            # The right sum excludes the current element and left sum
             if left_sum == total_sum - j - left_sum:
                 return i
             left_sum += j
 
-        # Default answer if we cannot find anything
         return -1

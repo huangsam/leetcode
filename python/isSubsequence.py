@@ -15,17 +15,12 @@ class Solution:
         - Time: O(n)
         - Space: O(1)
         """
-        # How many characters in s that match
         char_count = 0
 
-        # Iterate through all of t
         for ch in t:
-            # If we find a char match, then continue through. Note
-            # that we only do this if s actually has letters
             if s and s[char_count] == ch:
                 char_count += 1
 
-            # If we match the subsequence, then skip searching
             if char_count == len(s):
                 return True
 

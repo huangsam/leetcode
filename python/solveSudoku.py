@@ -41,7 +41,6 @@ class Solution:
 
         def backtrack(idx: int) -> bool:
             if idx == len(empty):
-                # By this point in the iteration we are done
                 return True
 
             r, c, g = empty[idx]

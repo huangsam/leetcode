@@ -21,7 +21,6 @@ class Solution:
         - Time: O(n)
         - Space: O(1)
         """
-        # Handle base cases appropriately
         if len(prices) <= 1:
             return 0
 

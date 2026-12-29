@@ -20,11 +20,9 @@ class Solution:
         if not nums:
             return None
 
-        # Find the maximum number and its index using built-in functions
         max_num = max(nums)
         max_ind = nums.index(max_num)
 
-        # Create the root node with the maximum number
         root = TreeNode(max_num)
         root.left = self.constructMaximumBinaryTree(nums[:max_ind])
         root.right = self.constructMaximumBinaryTree(nums[max_ind + 1 :])

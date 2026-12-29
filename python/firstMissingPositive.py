@@ -18,17 +18,13 @@ class Solution:
         """
         n = len(nums)
 
-        # Place each number in its correct position if possible
         for i in range(n):
             while 1 <= nums[i] <= n and nums[nums[i] - 1] != nums[i]:
-                # Swap nums[i] with the number at its target position
                 target_idx = nums[i] - 1
                 nums[i], nums[target_idx] = nums[target_idx], nums[i]
 
-        # After rearrangement, find the first index where the number is not correct
         for i in range(n):
             if nums[i] != i + 1:
                 return i + 1
 
-        # If all positions are correct, the missing integer is n + 1
         return n + 1

@@ -37,7 +37,6 @@ class Solution:
         # Find rightmost set bit since left and right are different
         set_bit = xor & ~(xor - 1)
 
-        # Run xor based on set bit
         for num in nums:
             if num & set_bit != 0:
                 left ^= num

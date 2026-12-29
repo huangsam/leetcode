@@ -22,16 +22,13 @@ class Solution:
         if not head:
             return None
 
-        # Single mapping: old_node -> new_node
         old_to_new = {}
 
-        # First pass: Create all new nodes
         curr = head
         while curr:
             old_to_new[curr] = Node(curr.val)
             curr = curr.next
 
-        # Second pass: Connect next and random pointers
         curr = head
         while curr:
             new_node = old_to_new[curr]

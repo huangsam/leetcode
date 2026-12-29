@@ -19,19 +19,16 @@ class Solution:
         result = []
 
         for i in range(n - 3):
-            # Dupe check 1
             if i > 0 and nums[i] == nums[i - 1]:
                 continue
 
             for j in range(i + 1, n - 2):
-                # Dupe check 2
                 if j > i + 1 and nums[j] == nums[j - 1]:
                     continue
 
                 remains = target - nums[i] - nums[j]
                 l, r = j + 1, n - 1
 
-                # Two pointer traversal
                 while l < r:
                     two_sum = nums[l] + nums[r]
                     if two_sum < remains:
@@ -39,12 +36,10 @@ class Solution:
                     elif two_sum > remains:
                         r -= 1
                     else:
-                        # Add to result when it is distinct
                         result.append([nums[i], nums[j], nums[l], nums[r]])
                         l += 1
                         r -= 1
 
-                        # Dupe check 3
                         while l < r and nums[l] == nums[l - 1]:
                             l += 1
 

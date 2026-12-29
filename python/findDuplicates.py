@@ -18,10 +18,8 @@ class Solution:
         seen: set[int] = set()
         result = []
         for num in nums:
-            # An integer appears twice
             if num in seen:
                 result.append(num)
-            # An integer appears at least once
             else:
                 seen.add(num)
         return result

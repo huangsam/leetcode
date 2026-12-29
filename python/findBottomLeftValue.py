@@ -23,7 +23,6 @@ class Solution:
         leftmost_value = root.val
         to_visit = deque([root])
 
-        # We will use a queue to perform a level order traversal
         while to_visit:
             node = to_visit.popleft()
             if node.right:

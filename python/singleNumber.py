@@ -17,5 +17,5 @@ class Solution:
         """
         single = 0
         for num in nums:
-            single ^= num  # XOR all numbers
+            single ^= num
         return single

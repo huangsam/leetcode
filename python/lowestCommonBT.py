@@ -27,7 +27,6 @@ class Solution:
             # Handles case where p and q are split
             if lhs and rhs:
                 return node
-            # Propagates answer from either subtree
             return lhs if lhs else rhs
 
         if answer := recurse(root):

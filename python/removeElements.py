@@ -18,13 +18,13 @@ class Solution:
         - Time: O(n)
         - Space: O(1)
         """
-        root_node = prev_node = ListNode(-1)  # Dummy node to handle head removal
+        root_node = prev_node = ListNode(-1)
         prev_node.next = head
         cur_node = head
         while cur_node is not None:
             if cur_node.val == val:
-                prev_node.next = cur_node.next  # Skip the node
+                prev_node.next = cur_node.next
             else:
-                prev_node = cur_node  # Move prev forward
-            cur_node = cur_node.next  # Move current forward
+                prev_node = cur_node
+            cur_node = cur_node.next
         return root_node.next

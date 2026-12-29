@@ -15,17 +15,14 @@ class Solution:
         n = len(s)
         i = 0
 
-        # Skip leading whitespace
         while i < n and s[i] == " ":
             i += 1
 
-        # Check sign
         sign = 1
         if i < n and s[i] in ("+", "-"):
             sign = -1 if s[i] == "-" else 1
             i += 1
 
-        # Read digits
         num = 0
         while i < n and s[i].isdigit():
             num = num * 10 + int(s[i])
@@ -33,7 +30,6 @@ class Solution:
 
         num *= sign
 
-        # Clamping
         min_val, max_val = -(2**31), 2**31 - 1
         if num < min_val:
             return min_val

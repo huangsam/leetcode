@@ -21,7 +21,6 @@ class Solution:
         for a in freq:
             b = k - a
 
-            # If the complement doesn't exist, skip
             if b not in freq:
                 continue
 

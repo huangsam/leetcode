@@ -19,13 +19,8 @@ class Solution:
         max_sum = cur_sum
 
         for i in range(k, len(nums)):
-            # Remove the old value
             cur_sum -= nums[i - k]
-
-            # Add the new value
             cur_sum += nums[i]
-
-            # Keep track of the latest maximum
             max_sum = max(max_sum, cur_sum)
 
         # k is always constant, so max sum -> max avg

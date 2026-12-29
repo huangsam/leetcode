@@ -26,7 +26,6 @@ class Solution:
 
             # Case 1: The left half is sorted
             elif nums[lo] <= nums[mid]:
-                # Target is inside this sorted left half
                 if nums[lo] <= target < nums[mid]:
                     hi = mid - 1
                 else:
@@ -34,7 +33,6 @@ class Solution:
 
             # Case 2: The right half is sorted
             else:
-                # Target is inside this sorted right half
                 if nums[mid] < target <= nums[hi]:
                     lo = mid + 1
                 else:

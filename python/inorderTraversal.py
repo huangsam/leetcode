@@ -17,7 +17,6 @@ class Solution:
         if root is None:
             return []
 
-        # Classic recursive solution
         result = self.inorderTraversal(root.left)
         result.append(root.val)
         result.extend(self.inorderTraversal(root.right))
@@ -37,16 +36,13 @@ class Solution:
         s = []
 
         while c is not None or len(s) > 0:
-            # Keep going left
             while c is not None:
                 s.append(c)
                 c = c.left
 
-            # Visit current node
             c = s.pop()
             visited.append(c.val)
 
-            # Go to next node to the right
             c = c.right
 
         return visited

@@ -21,7 +21,6 @@ class MedianFinder:
     def __init__(self):
         # Max-heap for the smaller half (store negated values)
         self.small: list[int] = []
-        # Min-heap for the larger half
         self.large: list[int] = []
 
     def addNum(self, num: int) -> None:

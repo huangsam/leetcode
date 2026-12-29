@@ -22,12 +22,10 @@ class Solution:
         diag2: set[int] = set()  # row + col (/)
 
         def backtrack(row: int) -> None:
-            # Base case: fully solved n-queens
             if row == n:
                 res.append(puzzle.copy())
                 return
 
-            # Recursive case: validate, insert, backtrack, undo
             for col in range(n):
                 if col not in cols and (row - col) not in diag1 and (row + col) not in diag2:
                     cols.add(col)
@@ -40,7 +38,6 @@ class Solution:
                     diag1.remove(row - col)
                     cols.remove(col)
 
-        # Run backtrack solution to get the answer
         backtrack(0)
 
         return res

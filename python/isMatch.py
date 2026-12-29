@@ -18,20 +18,16 @@ class Solution:
             if (i, j) in memo:
                 return memo[(i, j)]
 
-            # If pattern is exhausted, string must also be exhausted
             if j == len(p):
                 return i == len(s)
 
-            # Check if current characters match
             first_match = i < len(s) and (p[j] == s[i] or p[j] == ".")
 
-            # Case: Next character is '*'
             if j + 1 < len(p) and p[j + 1] == "*":
                 # Branch 1: Skip '*' and its preceding character (0 matches)
                 # Branch 2: Consume one char of s if first_match is True
                 ans = dp(i, j + 2) or (first_match and dp(i + 1, j))
             else:
-                # Case: Standard single character or '.' match
                 ans = first_match and dp(i + 1, j + 1)
 
             memo[(i, j)] = ans

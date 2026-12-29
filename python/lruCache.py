@@ -30,7 +30,6 @@ class LRUCache:
         self.capacity: int = capacity
         self.cache: dict[int, Node] = {}
 
-        # Sentinel dummy nodes
         self.head: Node = Node()
         self.tail: Node = Node()
         self.head.next = self.tail
@@ -64,7 +63,6 @@ class LRUCache:
         return node.val
 
     def put(self, key: int, value: int) -> None:
-        # Key already exists, update value and move to tail
         if key in self.cache:
             node = self.cache[key]
             node.val = value
@@ -72,7 +70,6 @@ class LRUCache:
             self._insert_at_tail(node)
             return
 
-        # Key is missing and evict node when capacity is exceeded
         if len(self.cache) >= self.capacity:
             lru_node = self.head.next
             if lru_node is not None and lru_node != self.tail:

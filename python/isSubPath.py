@@ -24,7 +24,6 @@ class Solution:
         if not root:
             return False
 
-        # Try matching from current node, or search in left/right subtrees
         return self._matches(head, root) or self.isSubPath(head, root.left) or self.isSubPath(head, root.right)
 
     def _matches(self, list_node: ListNode | None, tree_node: TreeNode | None) -> bool:
@@ -32,11 +31,10 @@ class Solution:
         Check if linked list matches path starting from current tree node.
         """
         if not list_node:
-            return True  # Reached end of list - full match
+            return True
         if not tree_node:
-            return False  # Reached end of tree path - no match
+            return False
 
-        # Values must match, and rest of list must match in left or right subtree
         if list_node.val != tree_node.val:
             return False
 

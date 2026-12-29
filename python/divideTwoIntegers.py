@@ -37,13 +37,10 @@ class Solution:
                 current_divisor <<= 1
                 current_quotient <<= 1
 
-            # At this point, current_divisor is the largest it can be
             remaining -= current_divisor
             result += current_quotient
 
         if is_negative:
-            # If the result is negative, apply the MIN_INT boundary
             return max(MIN_INT, -result)
         else:
-            # If the result is positive, apply the MAX_INT boundary
             return min(MAX_INT, result)

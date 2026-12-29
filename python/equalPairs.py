@@ -22,15 +22,12 @@ class Solution:
         row_map: defaultdict[tuple[int, ...], int] = defaultdict(int)
         col_map: defaultdict[tuple[int, ...], int] = defaultdict(int)
 
-        # Get the number of row tuple occurences
         for row in grid:
             row_map[tuple(row)] += 1
 
-        # Get the number of column tuple occurences
         for col in zip(*grid):
             col_map[col] += 1
 
-        # Sum the combinations for each matching tuple
         for row_hash in row_map:
             pair_count += row_map[row_hash] * col_map[row_hash]
 

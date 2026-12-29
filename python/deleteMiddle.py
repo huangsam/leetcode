@@ -13,7 +13,6 @@ class Solution:
         - Time: O(n)
         - Space: O(1)
         """
-        # Handle base case of 0 or 1 node
         if not head or not head.next:
             return None
 
@@ -24,7 +23,6 @@ class Solution:
             slow = slow.next
             fast = fast.next.next
 
-        # slow.next is the middle node; skip it
         slow.next = slow.next.next
 
         return head

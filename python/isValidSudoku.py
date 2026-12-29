@@ -18,7 +18,6 @@ class Solution:
         col_masks = [0] * 9
         box_masks = [0] * 9
 
-        # Row-major traversal
         for r in range(9):
             for c in range(9):
                 if board[r][c] == ".":
@@ -26,17 +25,14 @@ class Solution:
 
                 val = int(board[r][c])
 
-                # Check rows
                 if (row_masks[r] >> val) & 1:
                     return False
                 row_masks[r] |= 1 << val
 
-                # Check columns
                 if (col_masks[c] >> val) & 1:
                     return False
                 col_masks[c] |= 1 << val
 
-                # Check boxes
                 b = (r // 3) * 3 + (c // 3)
                 if (box_masks[b] >> val) & 1:
                     return False

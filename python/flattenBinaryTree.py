@@ -30,16 +30,11 @@ class Solution:
 
         left, right = root.left, root.right
 
-        # We no longer want any nodes on left side
         root.left = None
-
-        # We want all nodes on the right side
         root.right = left
 
-        # Traverse until we hit the tail of the right side
         curr = root.right
         while curr.right is not None:
             curr = curr.right
 
-        # Connect the left.tail with the right.head
         curr.right = right

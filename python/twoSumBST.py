@@ -29,11 +29,9 @@ class Solution:
         if root.val in self.complement_set:
             return True
 
-        # If we haven't found a match, we add the complement
         self.complement_set.add(k - root.val)
 
         if self.findTarget(root.right, k):
             return True
 
-        # If we reach here, we haven't found any two values that sum to k
         return False

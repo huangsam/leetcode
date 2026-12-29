@@ -31,20 +31,16 @@ class RandomizedSet:
     def remove(self, val: int) -> bool:
         if val not in self.val_to_idx:
             return False
-        # Get list indices
         orig_idx = self.val_to_idx[val]
         last_idx = self.val_to_idx[self.nums[-1]]
-        # Get list values
         orig_val = self.nums[orig_idx]
         last_val = self.nums[last_idx]
         if orig_idx == last_idx:
             self.nums.pop()
             del self.val_to_idx[orig_val]
             return True
-        # Delete and update values
         self.nums[orig_idx], self.nums[last_idx] = last_val, orig_val
         self.nums.pop()
-        # Delete and update mapping
         del self.val_to_idx[orig_val]
         self.val_to_idx[last_val] = orig_idx
         return True

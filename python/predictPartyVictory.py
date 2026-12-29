@@ -21,24 +21,18 @@ class Solution:
         dirq: deque[int] = deque()
         n = len(senate)
 
-        # Populate the queues
         for i, ch in enumerate(senate):
             if ch == "R":
                 radq.append(i)
             else:
                 dirq.append(i)
 
-        # Now we play the actual game
         while radq and dirq:
             if radq[0] < dirq[0]:
-                # Remove closest Dire member
                 dirq.popleft()
-                # Move current Radiant member to the back
                 radq.append(radq.popleft() + n)
             else:
-                # Remove closest Radiant member
                 radq.popleft()
-                # Move current Dire member to the back
                 dirq.append(dirq.popleft() + n)
 
         return "Radiant" if radq else "Dire"

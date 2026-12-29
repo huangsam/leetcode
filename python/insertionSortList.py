@@ -16,19 +16,19 @@ class Solution:
         - Time: O(n^2)
         - Space: O(1)
         """
-        p = dummy = ListNode(0)  # Dummy head for the sorted list
+        p = dummy = ListNode(0)
         cur = dummy.next = head
         while cur and cur.next:
             val = cur.next.val
             if cur.val < val:
-                cur = cur.next  # Already in order
+                cur = cur.next
                 continue
             if p.next.val > val:
-                p = dummy  # Reset pointer
+                p = dummy
             while p.next.val < val:
-                p = p.next  # Find insertion point
+                p = p.next
             new = cur.next
-            cur.next = new.next  # Remove from original list
-            new.next = p.next  # Insert into sorted list
+            cur.next = new.next
+            new.next = p.next
             p.next = new
         return dummy.next

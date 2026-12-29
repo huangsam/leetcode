@@ -14,7 +14,6 @@ class Solution:
         - Time: O(n)
         - Memory: O(n)
         """
-        # For storing the max area of the rect
         result = 0
 
         # Mono stack for indices of prior heights

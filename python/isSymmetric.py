@@ -18,18 +18,18 @@ class Solution:
         """
         if not root:
             raise ValueError("The input tree must have at least one node")
-        return self._mirrorWorker(root.left, root.right)  # Check if left and right subtrees are mirrors
+        return self._mirrorWorker(root.left, root.right)
 
     def _mirrorWorker(self, left: TreeNode | None, right: TreeNode | None) -> bool:
         if left is None and right is None:
-            return True  # Both null, symmetric
+            return True
         elif not (left is not None and right is not None):
-            return False  # One is null, the other isn't
+            return False
 
         if not self._mirrorWorker(left.left, right.right):
-            return False  # Left's left should match right's right
+            return False
         elif not self._mirrorWorker(left.right, right.left):
-            return False  # Left's right should match right's left
+            return False
 
         if left.val != right.val:
             return False

@@ -22,15 +22,9 @@ class Solution:
         while lo < hi:
             mid = lo + (hi - lo) // 2
 
-            # Case 1: The first bad version could be right here or
-            # it could be earlier
             if isBadVersion(mid):
                 hi = mid
-            # Case 2: The first bad version must be to the right of
-            # this particular version, so let's go up
             else:
                 lo = mid + 1
 
-        # By this time, we have the first bad version since we have
-        # effectively converged on a single point
         return lo

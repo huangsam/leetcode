@@ -23,7 +23,6 @@ class Solution:
                 zero_count += 1
 
             while zero_count > 1 and left < right:
-                # Only change the count upon zero
                 if nums[left] == 0:
                     zero_count -= 1
                 left += 1

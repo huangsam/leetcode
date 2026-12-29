@@ -20,8 +20,6 @@ class Solution:
         num_letters = 0
 
         for ch in word:
-            # If we find a character of earlier/same ascii value
-            # then we tally our score and reset the sequence
             if len(curr_seq) > 0 and ch <= curr_seq[-1]:
                 num_letters += 3 - len(curr_seq)
                 curr_seq = []
@@ -31,6 +29,4 @@ class Solution:
             # sequence
             curr_seq.append(ch)
 
-        # It is possible that the last sequence is not cleared at the
-        # end of the main loop, so we handle it here
         return num_letters + (3 - len(curr_seq))

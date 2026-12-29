@@ -18,16 +18,13 @@ class Solution:
         res: list[list[int]] = []
         path: list[int] = []
 
-        # Prepare candidates for quick break-out
         candidates.sort()
 
         def backtrack(start: int, remain: int) -> None:
-            # Base case: remainder is now empty
             if remain == 0:
                 res.append(path.copy())
                 return
 
-            # Recurring case: recurse onto itself *and* next items
             for i in range(start, len(candidates)):
                 cand = candidates[i]
                 if cand > remain:

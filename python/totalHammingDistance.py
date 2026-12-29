@@ -17,7 +17,7 @@ class Solution:
         - Space: O(1)
         """
         count = 0
-        for i in range(32):  # Check each bit position
+        for i in range(32):
             mask = 1 << i
             countOnes = 0
             countZeros = 0
@@ -26,5 +26,5 @@ class Solution:
                     countOnes += 1
                 else:
                     countZeros += 1
-            count += countOnes * countZeros  # Pairs with different bits
+            count += countOnes * countZeros
         return count

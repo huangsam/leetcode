@@ -22,15 +22,12 @@ class Solution:
         def index(ch: str) -> int:
             return ord(ch) - ord("a")
 
-        # Tracks the counts as we go through sliding window
         ledger = [0] * 26
         for ch in p:
             ledger[index(ch)] += 1
 
-        # Relying on a fixed length sliding window
         k = len(p)
 
-        # Setup ledger properly prior to going further
         for i in range(k):
             ledger[index(s[i])] -= 1
 

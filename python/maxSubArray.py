@@ -22,7 +22,6 @@ class Solution:
             current_sum += num
             max_sum = max(max_sum, current_sum)
 
-            # If current_sum drops below 0, reset it
             if current_sum < 0:
                 current_sum = 0
 

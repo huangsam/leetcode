@@ -12,13 +12,13 @@ class Solution:
         - Time: O(n + m)
         - Space: O(n)
         """
-        j_tally = {}  # Dictionary to count jewels in stones
+        j_tally = {}
         for ch in J:
-            j_tally[ch] = 0  # Initialize counts
+            j_tally[ch] = 0
         for ch in S:
             if ch in j_tally:
-                j_tally[ch] += 1  # Increment if it's a jewel
+                j_tally[ch] += 1
         total = 0
         for _, val in j_tally.items():
-            total += val  # Sum the counts
+            total += val
         return total

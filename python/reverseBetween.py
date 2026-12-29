@@ -34,16 +34,11 @@ class Solution:
         for _ in range(left - 1):
             break_left = break_left.next
 
-        # Find point for breaking right (null or real)
         break_right: ListNode | None = head
         for _ in range(right):
             if break_right:
                 break_right = break_right.next
 
-        # Reverse between left < right, since we know that
-        # left != right by this point. By the end, we have
-        # current pointing to the new head. Tail points to
-        # the starting point
         current = break_left.next.next
         prev = break_left.next
         tail = prev
@@ -53,10 +48,7 @@ class Solution:
             prev = current
             current = nxt
 
-        # Reconnect broken left if applicable
         break_left.next = prev
-
-        # Reconnect broken right if applicable
         tail.next = break_right
 
         return head if left > 1 else prev

@@ -42,12 +42,9 @@ class Solution:
             left = left.next
             right = right.next
 
-        # Collect target pointer and unlink left node from it
         target = left.next
         left.next = None
 
-        # Link tail to original head
         right.next = head
 
-        # Return target pointer
         return target

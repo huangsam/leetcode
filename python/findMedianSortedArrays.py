@@ -19,7 +19,6 @@ class Solution:
 
         # Helper to find the k-th smallest element (1-indexed)
         def get_kth(k: int, start1: int, start2: int) -> int:
-            # Base Cases
             if start1 >= n1:
                 return nums2[start2 + k - 1]
             if start2 >= n2:
@@ -27,9 +26,7 @@ class Solution:
             if k == 1:
                 return min(nums1[start1], nums2[start2])
 
-            # Look at the middle of the 'k' we are searching for
             mid = k // 2
-            # Use float('inf') if we run out of elements in one array
             val1 = nums1[start1 + mid - 1] if start1 + mid <= n1 else float("inf")
             val2 = nums2[start2 + mid - 1] if start2 + mid <= n2 else float("inf")
 
@@ -40,7 +37,6 @@ class Solution:
                 # nums2's first 'mid' elements cannot be the k-th smallest
                 return get_kth(k - mid, start1, start2 + mid)
 
-        # For even totals, median is average of two middle elements
         if total % 2 == 1:
             return float(get_kth(total // 2 + 1, 0, 0))
         else:

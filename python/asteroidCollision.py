@@ -22,15 +22,11 @@ class Solution:
                 st.append(num)
                 continue
 
-            # Clean out smaller collisions
             while st and 0 < st[-1] < -num:
                 st.pop()
 
-            # Case 1: All right collisions are complete
             if not st or st[-1] < 0:
                 st.append(num)
-
-            # Case 2: Right collision is as big as left collision
             elif st[-1] == -num:
                 st.pop()
 

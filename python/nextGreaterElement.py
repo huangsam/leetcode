@@ -24,12 +24,10 @@ class Solution:
                 j = st2.pop()
                 ans2[j] = val
 
-                # Get the matching result for nums1[i] == nums2[j]
                 val2 = nums2[j]
                 if val2 in idx1_map:
                     ans1[idx1_map[val2]] = val
 
-            # Keep appending to the stack
             st2.append(i)
 
         return ans1

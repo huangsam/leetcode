@@ -18,12 +18,10 @@ class Solution:
         path: list[int] = []
 
         def backtrack(start: int) -> None:
-            # Base case: we have collected k numbers
             if len(path) == k:
                 res.append(path.copy())
                 return
 
-            # Recursive case: pick the next number and continue
             needed = k - len(path)
             for i in range(start, n - needed + 2):
                 path.append(i)

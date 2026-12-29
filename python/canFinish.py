@@ -37,8 +37,6 @@ class Solution:
             cur = queue.popleft()
             completed += 1
 
-            # Decrease in-degree for all neighbors and add to queue if
-            # they have no remaining prerequisites
             for neighbor in adj[cur]:
                 in_degrees[neighbor] -= 1
                 if in_degrees[neighbor] == 0:
@@ -58,7 +56,6 @@ class Solution:
         visiting: set[int] = set()
         visited: set[int] = set()
 
-        # Adjacency list for exactly n courses
         adj: list[list[int]] = [[] for _ in range(numCourses)]
 
         for target, depend in prerequisites:

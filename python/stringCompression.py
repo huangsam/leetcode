@@ -21,16 +21,13 @@ class Solution:
             char = chars[read_ptr]
             count = 0
 
-            # Find the length of the current group of identical characters
             while read_ptr < len(chars) and chars[read_ptr] == char:
                 read_ptr += 1
                 count += 1
 
-            # Write the character
             chars[write_ptr] = char
             write_ptr += 1
 
-            # Write the count if it's greater than 1
             if count > 1:
                 for digit in str(count):
                     chars[write_ptr] = digit

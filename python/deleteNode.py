@@ -21,10 +21,8 @@ class Solution:
         if root is None:
             return None
         if key < root.val:
-            # Recursively delete from the left subtree
             root.left = self.deleteNode(root.left, key)
         elif key > root.val:
-            # Recursively delete from the right subtree
             root.right = self.deleteNode(root.right, key)
         else:
             if root.left is None:
@@ -32,7 +30,6 @@ class Solution:
             elif root.right is None:
                 return root.left
 
-            # Two children: find successor value and remove it in a single pass
             root.right, root.val = self._deleteMin(root.right)
         return root
 
