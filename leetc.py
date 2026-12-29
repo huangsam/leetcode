@@ -3,7 +3,7 @@ import random
 import re
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, NotRequired, TypedDict
 
 import click
 import httpx
@@ -295,17 +295,33 @@ def load_solved_slugs() -> set[str]:
     return {p["slug"] for p in problems if "slug" in p}
 
 
-def load_study_categories() -> dict[str, dict[str, Any]]:
+class StudyProblem(TypedDict):
+    id: int
+    title: str
+    slug: str
+    difficulty: str
+    focus: NotRequired[str]
+
+
+class StudyCategory(TypedDict):
+    topic: str
+    title: str
+    core: list[StudyProblem]
+    optional: list[StudyProblem]
+    checklist: NotRequired[list[str]]
+
+
+def load_study_categories() -> dict[str, StudyCategory]:
     """Load all category JSON files from study/."""
     study_dir = Path("study")
     if not study_dir.exists():
         raise click.ClickException("study/ directory not found. Create study/*.json files to use this command.")
 
-    categories: dict[str, dict[str, Any]] = {}
+    categories: dict[str, StudyCategory] = {}
     for path in sorted(study_dir.glob("*.json")):
         try:
             with open(path, encoding="utf-8") as f:
-                data: dict[str, Any] = json.load(f)
+                data: StudyCategory = json.load(f)
         except (OSError, json.JSONDecodeError) as e:
             raise click.ClickException(f"Could not read {path}: {e}") from e
         topic = str(data.get("topic") or path.stem)
@@ -333,7 +349,7 @@ def study(category: str | None, tier: str, unsolved: bool, pick_random: bool) ->
 
     solved_slugs = load_solved_slugs()
     selected_tier = tier.casefold()
-    tiers = ["core", "optional"] if selected_tier == "all" else [selected_tier]
+    tiers: list[Literal["core", "optional"]] = ["core", "optional"] if selected_tier == "all" else ["core" if selected_tier == "core" else "optional"]
 
     if category is not None:
         key = category.casefold()
@@ -346,7 +362,7 @@ def study(category: str | None, tier: str, unsolved: bool, pick_random: bool) ->
         selected_categories = categories
 
     if pick_random:
-        candidates: list[tuple[str, str, dict[str, Any], bool]] = []
+        candidates: list[tuple[str, Literal["core", "optional"], StudyProblem, bool]] = []
         for topic, data in selected_categories.items():
             for t in tiers:
                 for item in data.get(t, []):
